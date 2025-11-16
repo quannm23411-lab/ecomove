@@ -1,0 +1,271 @@
+@import '../profile/profile.css';
+
+/* ============================
+   ACCOUNT ORDERS – EXTRAS
+============================ */
+/* Icon đồng hồ ở tiêu đề LỊCH SỬ THUÊ XE */
+.account-orders-head-title i {
+  font-size: 18px;
+  color: #333333;
+}
+
+/* Placeholder ô search nhạt hơn một chút */
+.account-search input::placeholder {
+  color: #9ca3af;
+}
+
+/* ============================
+   LAYOUT CARD ĐƠN HÀNG MỚI
+============================ */
+
+.order-card-new {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Để bo góc các phần con */
+}
+
+/* 1. Header Card */
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f9fafb; /* Nền xám rất nhạt */
+  border-bottom: 1px solid #e5e7eb;
+}
+.order-id {
+  font-size: 14px;
+  color: #555;
+}
+.order-id strong {
+  font-weight: 600;
+  color: #111;
+    font-family: 'Inter', sans-serif;
+}
+.account-search {
+  display: flex;
+  align-items: center;
+  border-radius: 8px; /* Bo góc mềm 8px */
+  border: 1px solid #d1d5db; /* Viền xám nhạt */
+  background: #f9fafb; /* Nền xám siêu nhạt */
+  overflow: hidden; /* Giữ bo góc cho nút */
+  transition: all 0.2s ease;
+  min-width: 150px; /* Đặt chiều rộng tối thiểu */
+}
+
+.account-search input {
+  flex: 1; /* Input chiếm đầy không gian */
+  border: none;
+  background: transparent;
+  padding: 9px 12px; /* Padding giống profile input */
+  font-size: 14px;
+  color: #111827;
+}
+
+.account-search input:focus {
+  outline: none;
+}
+
+/* Hiệu ứng 'focus-within' (giống profile.css) */
+.account-search:focus-within {
+  border-color: #72d4a5;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(114, 212, 165, 0.3);
+}
+
+.account-search button {
+  border: none;
+  background: transparent;
+  color: #6b7280; /* Màu icon xám */
+  padding: 0 10px; /* Padding cho nút */
+  cursor: pointer;
+  display: flex; /* Căn icon */
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.account-search button:hover {
+  color: #2B3B41; /* Đổi màu khi hover */
+}
+
+.account-search input::placeholder {
+  color: #9ca3af;
+}
+/* 2. Body Card (Danh sách xe) */
+.order-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 170px; /* Hiển thị khoảng 3 xe */
+  overflow-y: auto;
+}
+.order-item-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  /* Thêm đường viền giữa các item */
+  border-bottom: 1px dashed #eee; 
+}
+.order-item-list li:last-child {
+  border-bottom: none;
+}
+.order-item-list img {
+  width: 65px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  border: 1px solid #eee;
+}
+.item-info {
+  display: flex;
+  flex-direction: column;
+}
+.item-info strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+.item-info span {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 3. Footer Card */
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Xuống dòng trên di động */
+  gap: 15px;
+  padding: 12px 16px;
+  background: #fdfdfd;
+  border-top: 1px solid #e5e7eb;
+}
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.order-date {
+  font-size: 13px;
+  color: #777;
+}
+.order-total {
+  font-size: 14px;
+  color: #444;
+}
+.order-total strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #c92a2a; /* Màu đỏ cho tổng tiền */
+}
+.order-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Trạng thái rỗng */
+.empty-state {
+  text-align: center; 
+  padding: 40px; 
+  color: #888;
+  font-size: 15px;
+}
+
+
+/* ============================
+   STYLE NÚT VÀ TRẠNG THÁI
+   (Tái sử dụng từ file cũ và admin)
+============================ */
+
+/* Nút Đỏ (Đánh giá, Thuê lại) */
+.btn-outline-red {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #fff6d1;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  border: 1px solid #eac224;
+  color: #e7b900;
+}
+.btn-outline-red:hover {
+  background: #ffefaf;
+  color: #e7b900;
+}
+
+/* Nút Xanh (Xem chi tiết) */
+.btn-primary-ghost {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #eaf3db; /* Nền xanh lá mạ */
+  color: #567C02; /* Chữ xanh đậm */
+  border: 1px solid #d8e9ba;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.btn-primary-ghost:hover {
+  background: #ddecc5;
+  border-color: #cadca0;
+}
+
+/* Nút Xám (Đã đánh giá) */
+.btn-outline-gray {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #dfdede;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  border: 1px solid rgb(150, 148, 148);
+  color: #363636;
+}
+
+.btn-outline-gray:hover {
+  background: #cecdcd;
+  border-color: rgb(150, 148, 148);
+}
+/* Status Pills (Lấy từ admin) */
+.status { 
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px; 
+    font-weight: 500;
+    white-space: nowrap;
+}
+.status.rented { background: #ffe3a3; color: #995c00; }
+.status.completed { background: #e0e0e0; color: #555; }
+.status.confirmed { background: #d1eaff; color: #0056b3; }
+.status.cancelled { background: #ffd0d0; color: #a30000; }
+
+/* ======================
+   RESPONSIVE
+====================== */
+
+@media (max-width: 600px) {
+  .order-card-footer {
+    flex-direction: column;
+    align-items: stretch; /* Các nút sẽ giãn ra */
+  }
+  .order-actions {
+    flex-direction: column;
+  }
+  .btn-outline-red, .btn-primary-ghost {
+    width: 100%;
+  }
+}

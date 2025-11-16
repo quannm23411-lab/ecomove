@@ -1,0 +1,612 @@
+[
+    {
+        "id": "V001",
+        "vehicleName": "VinFast Evo 200 Lite",
+        "brandId": "B001",
+        "model": "Evo 200",
+        "licensePlate": "59A1-123.45",
+        "batteryCapacity": "3.5 kWh",
+        "rangePerCharge": 200,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 25000,
+        "pricePerDay": 180000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.8,
+        "discount": 10,
+        "location": "Đà Nẵng",
+        "tags": [
+            "eco",
+            "popular",
+            "city"
+        ],
+        "image": "assets/images/products/vinfast-evo200.jpg",
+        "description": "Mẫu xe máy điện phổ thông của VinFast, phù hợp di chuyển nội đô với tầm hoạt động 200km một lần sạc.",
+        "details": {
+            "title": "VinFast Evo 200 Lite – Lựa chọn hoàn hảo cho đô thị",
+            "paragraphs": [
+                "VinFast Evo 200 Lite là dòng xe máy điện hướng tới người dùng đô thị, với thiết kế nhỏ gọn và hiện đại.",
+                "Xe phù hợp cho sinh viên, nhân viên văn phòng, gia đình có nhu cầu di chuyển hằng ngày trong nội thành.",
+                "Động cơ êm ái, tiết kiệm chi phí nhiên liệu và hầu như không cần bảo dưỡng phức tạp."
+            ],
+            "features": [
+                "Tầm hoạt động lên tới 200km mỗi lần sạc",
+                "Thiết kế nhỏ gọn, dễ dàng luồn lách trong phố",
+                "Cốp xe rộng rãi, để được nón bảo hiểm và nhiều vật dụng khác",
+                "Phanh CBS an toàn, phù hợp nhiều điều kiện đường xá"
+            ]
+        }
+    },
+    {
+        "id": "V002",
+        "vehicleName": "Yadea G5 Pro",
+        "brandId": "B002",
+        "model": "G5 Pro",
+        "licensePlate": "59A1-678.90",
+        "batteryCapacity": "2.4 kWh",
+        "rangePerCharge": 120,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 30000,
+        "pricePerDay": 220000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.6,
+        "discount": 5,
+        "location": "Hà Nội",
+        "tags": [
+            "premium",
+            "city",
+            "comfortable"
+        ],
+        "image": "assets/images/products/yadea-g5pro.jpg",
+        "description": "Xe máy điện cao cấp với thiết kế hiện đại, phù hợp cho người dùng yêu thích sự thoải mái và sang trọng.",
+        "details": {
+            "title": "Yadea G5 Pro – Sang trọng trong từng chi tiết",
+            "paragraphs": [
+                "Yadea G5 Pro mang phong cách thiết kế châu Âu với những đường nét tinh tế và hiện đại.",
+                "Xe được trang bị nhiều tiện ích như màn hình LCD, đèn LED toàn bộ, phanh đĩa trước sau.",
+                "Yadea G5 Pro phù hợp với khách hàng yêu cầu cao về sự êm ái và độ ổn định khi vận hành."
+            ],
+            "features": [
+                "Tốc độ tối đa 50 km/h, vận hành êm ái",
+                "Hệ thống phanh đĩa an toàn, chống trượt",
+                "Màn hình LCD hiển thị đầy đủ thông tin",
+                "Đèn LED chiếu sáng tốt trong đêm"
+            ]
+        }
+    },
+    {
+        "id": "V003",
+        "vehicleName": "Dat Bike Weaver++",
+        "brandId": "B004",
+        "model": "Weaver++",
+        "licensePlate": "59A3-456.78",
+        "batteryCapacity": "5.0 kWh",
+        "rangePerCharge": 250,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 45000,
+        "pricePerDay": 300000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.9,
+        "discount": 15,
+        "location": "Đà Nẵng",
+        "tags": [
+            "premium",
+            "long-range"
+        ],
+        "image": "assets/images/products/datbike-weaverpp.jpg",
+        "description": "Xe điện hiệu năng cao của Việt Nam, tốc độ tối đa 100km/h, pin sạc nhanh chỉ 2 giờ.",
+        "details": {
+            "title": "Dat Bike Weaver++ – Bứt phá giới hạn, sạc siêu nhanh",
+            "paragraphs": [
+                "Weaver++ là niềm tự hào của Dat Bike, một chiếc xe \"Made in Vietnam\" với hiệu năng đáng kinh ngạc.",
+                "Trải nghiệm sức mạnh của động cơ 7000W, đạt tốc độ tối đa 100km/h và quãng đường 250km.",
+                "Công nghệ sạc siêu nhanh độc quyền: chỉ 2 giờ để sạc đầy, sẵn sàng cho mọi hành trình."
+            ],
+            "features": [
+                "Tốc độ tối đa lên tới 100 km/h",
+                "Quãng đường 250 km mỗi lần sạc",
+                "Sạc nhanh chỉ trong 2 giờ",
+                "Khung sườn chắc chắn, phong cách cá tính"
+            ]
+        }
+    },
+    {
+        "id": "V004",
+        "vehicleName": "Gogoro Viva Mix",
+        "brandId": "B005",
+        "model": "Viva Mix",
+        "licensePlate": "59B1-234.56",
+        "batteryCapacity": "1.9 kWh x 2",
+        "rangePerCharge": 150,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 28000,
+        "pricePerDay": 200000,
+        "availabilityStatus": false,
+        "status": "Đang cho thuê",
+        "rating": 4.5,
+        "discount": 0,
+        "location": "TP.HCM",
+        "tags": [
+            "city",
+            "stylish"
+        ],
+        "image": "assets/images/products/gogoro-vivamix.jpg",
+        "description": "Xe máy điện Đài Loan với hệ sinh thái pin đổi, phù hợp cho đô thị đông đúc.",
+        "details": {
+            "title": "Gogoro Viva Mix – Năng động và hiện đại",
+            "paragraphs": [
+                "Gogoro Viva Mix hướng đến sự linh hoạt trong di chuyển nội đô với thiết kế trẻ trung, đa màu sắc.",
+                "Hệ thống pin đổi giúp tiết kiệm thời gian sạc, chỉ cần đổi pin tại các trạm hỗ trợ.",
+                "Khả năng tăng tốc mượt mà, khả năng leo dốc ổn định, phù hợp nhiều địa hình phố núi."
+            ],
+            "features": [
+                "Hệ sinh thái đổi pin tiện lợi",
+                "Thiết kế trẻ trung, màu sắc đa dạng",
+                "Trọng lượng nhẹ, dễ điều khiển",
+                "Trang bị phanh đĩa và ABS (tuỳ phiên bản)"
+            ]
+        }
+    },
+    {
+        "id": "V005",
+        "vehicleName": "VinFast Feliz S",
+        "brandId": "B001",
+        "model": "Feliz S",
+        "licensePlate": "59C2-567.89",
+        "batteryCapacity": "3.5 kWh",
+        "rangePerCharge": 198,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 26000,
+        "pricePerDay": 190000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.7,
+        "discount": 8,
+        "location": "TP.HCM",
+        "tags": [
+            "family",
+            "city",
+            "eco"
+        ],
+        "image": "assets/images/products/vinfast-felizs.jpg",
+        "description": "Mẫu xe máy điện gia đình, yên dài, cốp rộng, phù hợp di chuyển hằng ngày.",
+        "details": {
+            "title": "VinFast Feliz S – Lựa chọn an toàn cho gia đình",
+            "paragraphs": [
+                "Feliz S mang đến trải nghiệm lái êm ái, chở được 2 người thoải mái với yên xe dài và rộng.",
+                "Xe có khả năng chống nước tiêu chuẩn IP67, yên tâm di chuyển trong điều kiện thời tiết thất thường.",
+                "Pin LFP bền bỉ, tuổi thọ cao, giảm chi phí thay pin về lâu dài."
+            ],
+            "features": [
+                "Tầm hoạt động gần 200 km",
+                "Yên và cốp rộng, chở được nhiều đồ",
+                "Khả năng chống nước tốt, an toàn mùa mưa",
+                "Phù hợp di chuyển nội đô cho cả gia đình"
+            ]
+        }
+    },
+    {
+        "id": "V006",
+        "vehicleName": "DKBike X5",
+        "brandId": "B003",
+        "model": "X5",
+        "licensePlate": "",
+        "batteryCapacity": "0.8 kWh",
+        "rangePerCharge": 60,
+        "vehicleType": "Xe đạp điện",
+        "pricePerHour": 12000,
+        "pricePerDay": 90000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.3,
+        "discount": 0,
+        "location": "TP.HCM",
+        "tags": [
+            "student",
+            "eco",
+            "affordable"
+        ],
+        "image": "assets/images/products/dkbike-x5.jpg",
+        "description": "Xe đạp điện phổ thông cho học sinh, sinh viên, dễ dùng và tiết kiệm.",
+        "details": {
+            "title": "DKBike X5 – Bạn đồng hành của học sinh, sinh viên",
+            "paragraphs": [
+                "X5 là mẫu xe đạp điện thân thiện, được ưa chuộng trong phân khúc học sinh, sinh viên.",
+                "Thiết kế nhỏ gọn, yên thấp, phù hợp chiều cao của đa số người Việt trẻ tuổi.",
+                "Tiết kiệm chi phí, chỉ vài nghìn đồng cho mỗi ngày di chuyển."
+            ],
+            "features": [
+                "Tầm hoạt động 60 km mỗi lần sạc",
+                "Phanh cơ an toàn, dễ bảo dưỡng",
+                "Giỏ xe rộng, có thể chở cặp sách, đồ dùng hằng ngày",
+                "Thiết kế nhiều màu sắc phù hợp giới trẻ"
+            ]
+        }
+    },
+    {
+        "id": "V007",
+        "vehicleName": "VinFast Klara S",
+        "brandId": "B001",
+        "model": "Klara S",
+        "licensePlate": "59D1-345.67",
+        "batteryCapacity": "3.5 kWh",
+        "rangePerCharge": 194,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 32000,
+        "pricePerDay": 230000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.6,
+        "discount": 12,
+        "location": "Hà Nội",
+        "tags": [
+            "premium",
+            "city",
+            "family"
+        ],
+        "image": "assets/images/products/vinfast-klaras.jpg",
+        "description": "Mẫu xe máy điện cao cấp của VinFast với thiết kế thanh lịch, phù hợp phái nữ và gia đình trẻ.",
+        "details": {
+            "title": "VinFast Klara S – Thanh lịch và hiện đại",
+            "paragraphs": [
+                "Klara S sở hữu ngôn ngữ thiết kế sang trọng, đường nét mềm mại phù hợp cho người dùng yêu thích sự tinh tế.",
+                "Trang bị nhiều công nghệ tiện ích như kết nối smartphone, định vị GPS, cảnh báo chống trộm.",
+                "Khung xe chắc chắn, vận hành ổn định kể cả khi chở thêm người hoặc nhiều đồ."
+            ],
+            "features": [
+                "Tích hợp kết nối thông minh qua ứng dụng",
+                "Định vị và chống trộm từ xa",
+                "Tầm hoạt động gần 200 km",
+                "Thiết kế sang trọng, phù hợp mọi lứa tuổi"
+            ]
+        }
+    },
+    {
+        "id": "V008",
+        "vehicleName": "Gogoro Supersport",
+        "brandId": "B005",
+        "model": "Supersport",
+        "licensePlate": "59E1-890.12",
+        "batteryCapacity": "2.6 kWh x 2",
+        "rangePerCharge": 170,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 38000,
+        "pricePerDay": 260000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.8,
+        "discount": 10,
+        "location": "TP.HCM",
+        "tags": [
+            "sporty",
+            "city",
+            "premium"
+        ],
+        "image": "assets/images/products/gogoro-supersport.jpg",
+        "description": "Xe máy điện thể thao với khả năng tăng tốc nhanh, phù hợp người dùng trẻ, ưa thích phong cách cá tính.",
+        "details": {
+            "title": "Gogoro Supersport – Cá tính và bứt phá",
+            "paragraphs": [
+                "Supersport nổi bật với thiết kế thể thao, góc cạnh và cụm đèn LED ấn tượng.",
+                "Khả năng tăng tốc nhanh, cảm giác lái phấn khích nhưng vẫn đảm bảo độ an toàn cao.",
+                "Hệ thống đổi pin linh hoạt, giúp hành trình không bị gián đoạn vì chờ sạc."
+            ],
+            "features": [
+                "Thiết kế thể thao, cụm đèn LED nổi bật",
+                "Tăng tốc nhanh, vận hành mạnh mẽ",
+                "Hỗ trợ đổi pin nhanh chóng",
+                "Phù hợp cho người trẻ yêu thích tốc độ"
+            ]
+        }
+    },
+    {
+        "id": "V009",
+        "vehicleName": "Yadea Xmen Neo",
+        "brandId": "B002",
+        "model": "Xmen Neo",
+        "licensePlate": "",
+        "batteryCapacity": "1.2 kWh",
+        "rangePerCharge": 90,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 22000,
+        "pricePerDay": 160000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.2,
+        "discount": 0,
+        "location": "Đà Nẵng",
+        "tags": [
+            "student",
+            "sporty"
+        ],
+        "image": "assets/images/products/yadea-xmenneo.jpg",
+        "description": "Xe máy điện kiểu dáng thể thao dành cho học sinh, sinh viên, giá mềm.",
+        "details": {
+            "title": "Yadea Xmen Neo – Năng động tuổi teen",
+            "paragraphs": [
+                "Xmen Neo sở hữu thiết kế thể thao, khoẻ khoắn với phần đầu xe góc cạnh.",
+                "Động cơ mạnh mẽ đủ đáp ứng nhu cầu di chuyển trong nội đô và khu vực lân cận.",
+                "Xe được tối ưu cho nhóm khách hàng học sinh, sinh viên với chi phí sử dụng thấp."
+            ],
+            "features": [
+                "Kiểu dáng thể thao, phù hợp giới trẻ",
+                "Tầm hoạt động khoảng 90 km",
+                "Yên xe êm, dễ ngồi cho 2 người",
+                "Phuộc nhún êm ái, đi qua gờ giảm tốc thoải mái"
+            ]
+        }
+    },
+    {
+        "id": "V010",
+        "vehicleName": "Dat Bike Weaver 200",
+        "brandId": "B004",
+        "model": "Weaver 200",
+        "licensePlate": "59G1-901.23",
+        "batteryCapacity": "4.0 kWh",
+        "rangePerCharge": 200,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 40000,
+        "pricePerDay": 280000,
+        "availabilityStatus": false,
+        "status": "Bảo trì",
+        "rating": 4.7,
+        "discount": 5,
+        "location": "TP.HCM",
+        "tags": [
+            "long-range",
+            "premium"
+        ],
+        "image": "assets/images/products/datbike-weaver200.jpg",
+        "description": "Phiên bản tối ưu giữa hiệu năng và giá thành trong dòng Weaver của Dat Bike.",
+        "details": {
+            "title": "Dat Bike Weaver 200 – Cân bằng sức mạnh và chi phí",
+            "paragraphs": [
+                "Weaver 200 mang đến quãng đường di chuyển xa cùng khả năng tăng tốc ấn tượng.",
+                "Xe phù hợp cho những chuyến đi xa liên tỉnh hoặc di chuyển cường độ cao mỗi ngày.",
+                "Thiết kế hiện đại, cá tính, thu hút ánh nhìn mọi nơi bạn đến."
+            ],
+            "features": [
+                "Quãng đường 200 km mỗi lần sạc",
+                "Khả năng tăng tốc nhanh và mạnh",
+                "Khung xe chắc chắn, an toàn khi vận hành tốc độ cao",
+                "Công nghệ pin tiên tiến, độ bền cao"
+            ]
+        }
+    },
+    {
+        "id": "V011",
+        "vehicleName": "DK Samurai 4",
+        "brandId": "B003",
+        "model": "Samurai 4",
+        "licensePlate": "",
+        "batteryCapacity": "0.6 kWh",
+        "rangePerCharge": 50,
+        "vehicleType": "Xe đạp điện",
+        "pricePerHour": 10000,
+        "pricePerDay": 80000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.4,
+        "discount": 0,
+        "location": "Hà Nội",
+        "tags": [
+            "student",
+            "affordable"
+        ],
+        "image": "assets/images/products/dk-samurai-4.jpg",
+        "description": "Xe đạp điện nhỏ gọn, phù hợp di chuyển quãng đường ngắn trong thành phố.",
+        "details": {
+            "title": "DK Samurai 4 – Nhỏ gọn, tiện lợi",
+            "paragraphs": [
+                "Samurai 4 là dòng xe đạp điện mini, phù hợp cho việc di chuyển quãng đường ngắn.",
+                "Thiết kế đơn giản, dễ sử dụng cho nhiều độ tuổi khác nhau.",
+                "Chi phí vận hành rẻ, phù hợp với ngân sách học sinh, sinh viên."
+            ],
+            "features": [
+                "Tầm hoạt động khoảng 50 km mỗi lần sạc",
+                "Trọng lượng nhẹ, dễ dắt và xoay trở",
+                "Yên thấp, phù hợp người có chiều cao khiêm tốn",
+                "Giá thuê rẻ, phù hợp nhu cầu hằng ngày"
+            ]
+        }
+    },
+    {
+        "id": "V012",
+        "vehicleName": "G-FORCE G14 Compact",
+        "brandId": "B006",
+        "model": "G14 Compact",
+        "licensePlate": "",
+        "batteryCapacity": "0.7 kWh",
+        "rangePerCharge": 55,
+        "vehicleType": "Xe đạp điện gấp gọn",
+        "pricePerHour": 15000,
+        "pricePerDay": 110000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.5,
+        "discount": 0,
+        "location": "TP.HCM",
+        "tags": [
+            "compact",
+            "foldable",
+            "city"
+        ],
+        "image": "assets/images/products/gforce-g14.jpg",
+        "images": [
+            "assets/images/products/gforce-g14.jpg",
+            "assets/images/products/gforce-g14-1.jpg"
+        ],
+        "description": "Xe đạp điện gấp gọn, dễ dàng mang theo trong cốp ô tô hoặc lên thang máy.",
+        "details": {
+            "title": "G-FORCE G14 Compact – Nhỏ gọn, linh hoạt tối đa",
+            "paragraphs": [
+                "G14 Compact là giải pháp di chuyển linh hoạt cho cư dân đô thị sống trong căn hộ hoặc cần mang xe theo ô tô.",
+                "Cơ chế gấp gọn chỉ trong vài bước, tiết kiệm không gian lưu trữ.",
+                "Động cơ trợ lực thông minh, hỗ trợ người lái khi leo dốc hoặc di chuyển đường dài."
+            ],
+            "features": [
+                "Khả năng gấp gọn, dễ mang theo và cất giữ",
+                "Tầm hoạt động khoảng 55 km mỗi lần sạc",
+                "Khung nhôm nhẹ, bền",
+                "Phù hợp di chuyển trong nội khu, khu đô thị, công viên"
+            ]
+        }
+    },
+    {
+        "id": "V013",
+        "vehicleName": "Gogoro Delight",
+        "brandId": "B005",
+        "model": "Delight",
+        "licensePlate": "59H1-222.33",
+        "batteryCapacity": "2.0 kWh x 2",
+        "rangePerCharge": 140,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 27000,
+        "pricePerDay": 195000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.5,
+        "discount": 5,
+        "location": "TP.HCM",
+        "tags": [
+            "city",
+            "female",
+            "compact"
+        ],
+        "image": "assets/images/products/gogoro-delight.jpg",
+        "description": "Xe máy điện nhỏ gọn, thiết kế thân thiện phái nữ, phù hợp di chuyển trong phố.",
+        "details": {
+            "title": "Gogoro Delight – Nhẹ nhàng và duyên dáng",
+            "paragraphs": [
+                "Delight được thiết kế với trọng tâm thấp, giúp việc chống chân và điều khiển trở nên dễ dàng hơn.",
+                "Phù hợp đặc biệt với nhóm khách hàng nữ, người mới lái hoặc ưa chuộng phong cách nhỏ gọn.",
+                "Hệ thống đèn LED, bảng đồng hồ trực quan và các tiện ích thông minh hỗ trợ người dùng."
+            ],
+            "features": [
+                "Trọng lượng nhẹ, dễ điều khiển",
+                "Yên thấp, phù hợp vóc dáng người Việt",
+                "Đèn LED trước sau thời trang",
+                "Tiết kiệm chi phí vận hành"
+            ]
+        }
+    },
+    {
+        "id": "V014",
+        "vehicleName": "Yadea I-EZ",
+        "brandId": "B002",
+        "model": "I-EZ",
+        "licensePlate": "",
+        "batteryCapacity": "0.9 kWh",
+        "rangePerCharge": 65,
+        "vehicleType": "Xe đạp điện",
+        "pricePerHour": 13000,
+        "pricePerDay": 95000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.3,
+        "discount": 0,
+        "location": "TP.HCM",
+        "tags": [
+            "student",
+            "eco"
+        ],
+        "image": "assets/images/products/yadea-i8.jpg",
+        "description": "Xe đạp điện phổ thông dành cho học sinh, sinh viên, dễ sử dụng và tiết kiệm.",
+        "details": {
+            "title": "Yadea I-EZ – Tiện lợi mỗi ngày đến trường",
+            "paragraphs": [
+                "I-EZ là dòng xe đạp điện phù hợp cho việc đi học, đi làm gần nhà.",
+                "Thiết kế yên êm, tư thế ngồi thoải mái cho người sử dụng trong thời gian dài.",
+                "Xe vận hành ổn định, tiết kiệm chi phí, giảm phụ thuộc vào xăng dầu."
+            ],
+            "features": [
+                "Tầm hoạt động 60–65 km mỗi lần sạc",
+                "Yên và tay lái êm ái, thoải mái",
+                "Phù hợp cho học sinh, sinh viên",
+                "Giá thuê tiết kiệm, dễ tiếp cận"
+            ]
+        }
+    },
+    {
+        "id": "V015",
+        "vehicleName": "Dat Bike Infinity Concept",
+        "brandId": "B004",
+        "model": "Infinity Concept",
+        "licensePlate": "",
+        "batteryCapacity": "6.0 kWh",
+        "rangePerCharge": 280,
+        "vehicleType": "Xe máy điện",
+        "pricePerHour": 50000,
+        "pricePerDay": 320000,
+        "availabilityStatus": false,
+        "status": "Ngừng kinh doanh",
+        "rating": 5.0,
+        "discount": 0,
+        "location": "Hà Nội",
+        "tags": [
+            "concept",
+            "premium",
+            "long-range"
+        ],
+        "image": "assets/images/products/datbike-infinity.jpg",
+        "description": "Mẫu concept (trưng bày) với hiệu năng cực cao, số lượng xe thuê cực kì giới hạn.",
+        "details": {
+            "title": "Dat Bike Infinity – Tầm nhìn tương lai",
+            "paragraphs": [
+                "Infinity là mẫu concept được Dat Bike phát triển để trình diễn công nghệ mới.",
+                "Dù số lượng rất giới hạn, xe vẫn được cung cấp trải nghiệm thuê đặc biệt cho khách hàng thân thiết.",
+                "Thiết kế cực kì ấn tượng, là điểm nhấn nổi bật trong mọi sự kiện hoặc chuyến đi."
+            ],
+            "features": [
+                "Quãng đường lên đến 280 km mỗi lần sạc",
+                "Thiết kế độc đáo, mang tính tương lai",
+                "Số lượng cực kì giới hạn",
+                "Chỉ phục vụ khách hàng thân thiết hoặc chương trình đặc biệt"
+            ]
+        }
+    },
+    {
+        "id": "V016",
+        "vehicleName": "Yadea Flit Folding E-Bike",
+        "brandId": "B002",
+        "model": "Flit",
+        "licensePlate": "",
+        "batteryCapacity": "0.7 kWh",
+        "rangePerCharge": 60,
+        "vehicleType": "Xe đạp điện gấp gọn",
+        "pricePerHour": 16000,
+        "pricePerDay": 120000,
+        "availabilityStatus": true,
+        "status": "Sẵn sàng",
+        "rating": 4.6,
+        "discount": 5,
+        "location": "Đà Nẵng",
+        "tags": [
+            "compact",
+            "foldable",
+            "city"
+        ],
+        "image": "assets/images/products/yadea-flit.jpg",
+        "images": [
+            "assets/images/products/yadea-flit.jpg",
+            "assets/images/products/yadea-flit-1.jpg"
+        ],
+        "description": "Xe đạp điện gấp gọn cao cấp, thiết kế hiện đại, dễ dàng mang theo trong mọi hành trình.",
+        "details": {
+            "title": "Yadea Flit – Gấp gọn thông minh, di chuyển linh hoạt",
+            "paragraphs": [
+                "Yadea Flit là mẫu xe đạp điện gấp tiện lợi với khung hợp kim nhôm nhẹ, dễ dàng cất vào cốp ô tô hoặc mang lên phương tiện công cộng.",
+                "Xe trang bị động cơ 250W và hệ thống trợ lực điện thông minh, phản hồi theo lực đạp.",
+                "An toàn được đảm bảo với phanh đĩa cơ, lốp gai 27.5 inch và bộ truyền động mượt mà, linh hoạt."
+            ],
+            "features": [
+                "Khung nhôm, gấp gọn 3 bước (< 0.96m x 0.62m)",
+                "Động cơ 250W, trợ lực điện thông minh",
+                "Cảm biến lực đạp, tự động điều chỉnh",
+                "Bộ đề Shimano 7 cấp"
+            ]
+        }
+    }
+]

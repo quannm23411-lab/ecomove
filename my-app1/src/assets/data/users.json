@@ -1,0 +1,103 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@gmail.com",
+      "password": "123456",
+      "fullname": "Admin EcoMOVE",
+      "role": "admin",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": null
+    },
+    {
+      "id": 2,
+      "email": "miwan@gmail.com",
+      "password": "pass123",
+      "fullname": "Nguyễn Minh Quân",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH001"
+    },
+    {
+      "id": 3,
+      "email": "saela@gmail.com",
+      "password": "pass123",
+      "fullname": "Lê Thị Duy Nhất",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH002"
+    },
+    {
+      "id": 4,
+      "email": "vo.hong.phuc@gmail.com",
+      "password": "pass123",
+      "fullname": "Võ Hồng Phúc",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH003"
+    },
+    {
+      "id": 5,
+      "email": "lyns@gmail.com",
+      "password": "pass123",
+      "fullname": "Phan Thị Ánh Linh",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH004"
+    },
+    {
+      "id": 6,
+      "email": "grace@gmail.com",
+      "password": "pass123",
+      "fullname": "Nguyễn Khánh Xuân",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH005"
+    },
+    {
+      "id": 7,
+      "email": "lan.dang.thi@gmail.com",
+      "password": "pass123",
+      "fullname": "Đặng Thị Lan",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH006"
+    },
+    {
+      "id": 8,
+      "email": "tuan.vu.anh@gmail.com",
+      "password": "pass123",
+      "fullname": "Vũ Anh Tuấn",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH007"
+    },
+    {
+      "id": 9,
+      "email": "mai.bui.thi@gmail.com",
+      "password": "pass123",
+      "fullname": "Bùi Thị Mai",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH008"
+    },
+    {
+      "id": 10,
+      "email": "bao.do.gia@gmail.com",
+      "password": "pass123",
+      "fullname": "Đỗ Gia Bảo",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH009"
+    },
+    {
+      "id": 11,
+      "email": "thao.ngo.thanh@gmail.com",
+      "password": "pass123",
+      "fullname": "Ngô Thanh Thảo",
+      "role": "customer",
+      "avatar": "assets/images/avatar-default.jpg",
+      "customerCode": "KH010"
+    }
+  ]
+}

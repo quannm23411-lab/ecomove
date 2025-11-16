@@ -1,0 +1,166 @@
+<div class="main">
+    <div *ngIf="isLoading" class="table-state-cell">
+        Đang tải dữ liệu Dashboard...
+    </div>
+
+    <div *ngIf="!isLoading">
+        <header class="main__header">
+            <h1>Dashboard</h1>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-revenue">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Tổng doanh thu</span>
+                    <h3>{{ stats.totalRevenue | number:'1.0-0' }}đ</h3>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon icon-orders">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Tổng đơn hàng</span>
+                    <h3>{{ stats.totalOrders }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-rentals">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Đơn đang thuê</span>
+                    <h3>{{ stats.activeRentals }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-customers">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <span>Số khách hàng</span>
+                    <h3>{{ stats.uniqueCustomers }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-chart-grid">
+            <section class="card">
+                <div class="card-header" style="border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                    <h2 style="border: none; margin: 0; padding: 0;">Doanh thu</h2>
+                </div>
+                
+                <div class="chart-filters">
+                    <div class="chart-toggle-group">
+                        <button 
+                            [class.active]="revenueView === 'daily'" 
+                            (click)="changeRevenueView('daily')">Ngày</button>
+                        <button 
+                            [class.active]="revenueView === 'weekly'" 
+                            (click)="changeRevenueView('weekly')">Tuần</button>
+                        <button 
+                            [class.active]="revenueView === 'monthly'" 
+                            (click)="changeRevenueView('monthly')">Tháng</button>
+                    </div>
+                    <div class="chart-date-range">
+                        <label for="startDate">Từ:</label>
+                        <input 
+                            type="date" 
+                            id="startDate" 
+                            [(ngModel)]="filterStartDate"
+                            (change)="onDateChange()">
+                        
+                        <label for="endDate">Đến:</label>
+                        <input 
+                            type="date" 
+                            id="endDate" 
+                            [(ngModel)]="filterEndDate"
+                            (change)="onDateChange()">
+                    </div>
+                </div>
+
+                <div class="chart-container" style="height: 350px;">
+                    <canvas baseChart
+                        [data]="lineChartData"
+                        [type]="lineChartType"
+                        [options]="lineChartOptions">
+                    </canvas>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>Trạng thái đơn hàng</h2>
+                <div class="chart-container chart-container-pie">
+                    <canvas baseChart
+                        [data]="donutChartData"
+                        [type]="donutChartType"
+                        [options]="donutChartOptions">
+                    </canvas>
+                </div>
+            </section>
+        </div>
+
+        <div class="dashboard-layout">
+            <div class="dashboard-col-main">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Đơn hàng gần đây</h2>
+                        <button (click)="goToAllOrders()" class="btn-link">Xem tất cả</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th class="hide-on-mobile">Mã khách hàng</th>
+                                    <th>Tổng tiền</th>
+                                    <th class="hide-on-mobile">Thanh toán</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let order of recentOrders" (click)="goToOrder(order.maDonThue)" class="clickable-row">
+                                    <td><strong>{{ order.maDonThue }}</strong></td>
+                                    <td class="hide-on-mobile">{{ order.maKhachHang }}</td>
+                                    <td>{{ order.thanhToan.chiPhiSauGiam | number:'1.0-0' }}đ</td>
+                                    <td class="hide-on-mobile">
+                                        <span class="payment-status" [ngClass]="order.paymentStatusClass">
+                                            {{ order.thanhToan.tinhTrangThanhToan }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status" [ngClass]="order.tinhTrangDonClass">
+                                            {{ order.tinhTrangDon }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div class="dashboard-col-side">
+                <section class="card">
+                    <h2>Xe được thuê nhiều nhất</h2>
+                    <ul class="top-vehicle-list">
+                        <li *ngFor="let item of topVehicles" (click)="goToBike(item.product.id)" class="clickable-row">
+                            <img [src]="item.product.image" alt="{{ item.product.vehicleName }}">
+                            <div class="top-vehicle-info">
+                                <strong>{{ item.product.vehicleName }}</strong>
+                                <span>ID: {{ item.product.id }}</span>
+                            </div>
+                            <span class="top-vehicle-count">{{ item.count }} lượt</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div> 
+    </div>
+</div>

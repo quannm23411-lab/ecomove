@@ -1,0 +1,311 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+<div class="pd-wrap" *ngIf="product() as p">
+  <!-- breadcrumb -->
+  <nav class="breadcrumb">
+    <a routerLink="/">Trang chủ</a>
+    <span>/</span>
+    <!-- QUAY LẠI RENT: giữ type + start + end -->
+    <a routerLink="/rent" [queryParams]="buildBreadcrumbQueryParams()">
+      {{ categoryLabel() }}
+    </a>
+    <span>/</span>
+    <span class="current">
+      {{ categoryLabel() }} {{ p.vehicleName }}
+    </span>
+  </nav>
+
+  <!-- KHỐI CHÍNH: MEDIA + INFO -->
+  <section class="pd-grid">
+    <!-- MEDIA -->
+    <div class="pd-media">
+      <div class="pd-cover-frame">
+        <button class="pd-arrow left">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="pd-cover" *ngIf="gallery().length; else noImg">
+          <img [src]="gallery()[activeIndex()]" [alt]="product()?.vehicleName || 'Sản phẩm'" />
+        </div>
+
+        <ng-template #noImg>
+          <div class="noimg">Không có ảnh</div>
+        </ng-template>
+
+        <button class="pd-arrow right">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="pd-thumbs" *ngIf="gallery().length">
+        <button *ngFor="let img of gallery(); let i = index" (click)="setActive(i)"
+          [class.active]="i === activeIndex()">
+          <img [src]="img" [alt]="product()?.vehicleName || ('Ảnh ' + (i + 1))" />
+        </button>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="pd-info">
+      <h1 class="pd-title">{{ p.vehicleName }}</h1>
+
+      <div class="pd-meta">
+        <span class="brand">{{ p.brandName || '—' }}</span>
+        <span class="dot">•</span>
+        <span class="type">{{ categoryLabel() }}</span>
+        <span class="dot">•</span>
+        <span class="status" [class.ok]="p.availabilityStatus" [class.bad]="!p.availabilityStatus">
+          {{ statusLabel() }}
+        </span>
+      </div>
+
+      <div class="pd-pricing">
+        <div class="now">{{ vnd(p.finalPricePerDay) }}/Ngày</div>
+        <div class="old" *ngIf="
+            p.pricePerDay && p.pricePerDay !== p.finalPricePerDay
+          ">
+          {{ vnd(p.pricePerDay) }}
+        </div>
+        <div class="discount" *ngIf="p.discount">
+          -{{ p.discount }}%
+        </div>
+      </div>
+
+      <!-- BOX THÔNG TIN NHANH -->
+      <div class="features">
+        <span>
+          <i class="bi bi-battery-charging"></i>
+          {{ p.rangePerCharge }} km/lần sạc
+        </span>
+        <span>
+          <i class="bi bi-speedometer"></i>
+          Pin {{ p.batteryCapacity }}
+        </span>
+        <span>
+          <i class="bi bi-geo-alt"></i>
+          Thích hợp đi nội thành
+        </span>
+        <span>
+          <i class="bi bi-plus"></i>
+          Hỗ trợ GPS (tùy gói)
+        </span>
+        <span>
+          <i class="bi bi-shield-check"></i>
+          2 nón bảo hiểm
+        </span>
+        <span>
+          <i class="bi bi-headset"></i>
+          Hỗ trợ 24/7
+        </span>
+      </div>
+
+      <!-- NGÀY THUÊ -->
+      <div class="pd-dates">
+        <div class="date-item">
+          <label>Ngày thuê</label>
+          <div class="date-value">
+            {{ rentStart | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+        <div class="date-item">
+          <label>Ngày trả</label>
+          <div class="date-value">
+            {{ rentEnd | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </div>
+      <p class="pd-dates-note">
+        Lịch thuê được chọn ở bước trước. Nếu bạn muốn đổi ngày vui lòng quay
+        lại trang thuê xe.
+      </p>
+
+      <!-- NÚT HÀNH ĐỘNG -->
+      <div class="pd-actions">
+        <div class="top">
+          <button class="btn-primary big" (click)="bookNow()" [disabled]="!p.availabilityStatus">
+            {{ p.availabilityStatus ? 'ĐẶT XE NGAY' : 'HẾT XE' }}
+          </button>
+        </div>
+        <div class="bottom">
+          <button class="btn-cart" (click)="addToCart()" [disabled]="!p.availabilityStatus">
+            THÊM VÀO GIỎ
+          </button>
+        </div>
+
+        <div class="pd-outofstock-note" *ngIf="!p.availabilityStatus">
+          Xe hiện đã hết, vui lòng chọn mẫu khác.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÔ TẢ -->
+  <section class="pd-description">
+    <h3 class="desc-title">MÔ TẢ</h3>
+
+    <div class="desc-box" [class.expanded]="showFullDescription" *ngIf="detail() as d">
+      <div class="desc-content">
+        <p><strong>{{ d.title }}</strong></p>
+
+        <p *ngFor="let para of d.paragraphs ?? []">
+          {{ para }}
+        </p>
+
+        <p *ngIf="(d.features ?? []).length">
+          <strong>Điểm nổi bật dành cho khách thuê xe:</strong>
+        </p>
+
+        <ul *ngIf="(d.features ?? []).length">
+          <li *ngFor="let f of d.features ?? []">
+            {{ f }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="toggle-wrapper">
+      <button class="toggle-btn" (click)="toggleDescription()">
+        <i class="bi" [ngClass]="
+            showFullDescription
+              ? 'bi-chevron-double-up'
+              : 'bi-chevron-double-down'
+          "></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ĐÁNH GIÁ -->
+  <section class="pd-description reviews-section">
+    <h3 class="desc-title">ĐÁNH GIÁ TỪ KHÁCH HÀNG</h3>
+
+    <div class="rating-score">
+      <div class="score">
+        {{ avgRating() | number: '1.1-1' }}/5
+      </div>
+      <div class="stars">
+        <i class="bi" *ngFor="let s of stars" [ngClass]="
+            s <= avgRatingRounded() ? 'bi-star-fill' : 'bi-star'
+          "></i>
+      </div>
+      <p class="review-count">
+        {{ reviewCount() }} lượt đánh giá
+      </p>
+    </div>
+
+    <div class="desc-box" [class.expanded]="showFullReviews">
+      <div class="desc-content reviews-box">
+        <div class="review-card" *ngFor="let r of reviews() ?? []">
+          <div class="review-header">
+            <img src="assets/images/avatar-default.jpg" alt="avatar" class="review-avatar" />
+            <div class="review-info">
+              <h4 class="review-name">{{ r.customerName }}</h4>
+              <div class="review-stars">
+                <i class="bi" *ngFor="let s of stars" [ngClass]="
+                    s <= r.rating ? 'bi-star-fill' : 'bi-star'
+                  "></i>
+              </div>
+              <span class="review-date">
+                Đánh giá ngày
+                {{ r.reviewDate | date: 'dd/MM/yyyy' }}
+              </span>
+            </div>
+          </div>
+
+          <p class="review-title" *ngIf="r.title">
+            <strong>{{ r.title }}</strong>
+          </p>
+          <p class="review-text">
+            {{ r.content }}
+          </p>
+
+          <div class="review-images" *ngIf="(r.images ?? []).length">
+            <img *ngFor="let img of r.images ?? []" [src]="img" alt="ảnh đánh giá" />
+          </div>
+        </div>
+
+        <div *ngIf="(reviews() ?? []).length === 0" class="no-review">
+          Chưa có đánh giá cho xe này.
+        </div>
+      </div>
+    </div>
+
+    <div class="toggle-wrapper">
+      <button class="toggle-btn" (click)="toggleReviews()">
+        <i class="bi" [ngClass]="
+            showFullReviews
+              ? 'bi-chevron-double-up'
+              : 'bi-chevron-double-down'
+          "></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="pd-description related-slider">
+    <h3 class="desc-title">BẠN CŨNG CÓ THỂ THÍCH</h3>
+
+    <div class="slider-container">
+      <button class="arrow left" (click)="scrollLeft()">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <div class="product-slider" #slider>
+        <a class="product-card" *ngFor="let r of related()" (click)="goTo(r)">
+          <div class="image">
+            <img [src]="r.image || 'assets/images/placeholder.png'" [alt]="r.vehicleName" />
+            <div class="discount" *ngIf="r.discount">
+              -{{ r.discount }}%
+            </div>
+          </div>
+
+          <div class="product-card__features">
+            <span>
+              <i class="bi bi-battery-charging"></i>
+              {{ r.rangePerCharge }} km/lần sạc
+            </span>
+            <span>
+              <i class="bi bi-speedometer2"></i>
+              {{
+              r.vehicleType === 'Xe máy điện'
+              ? 'Động cơ mạnh mẽ'
+              : 'Vận hành êm ái'
+              }}
+            </span>
+            <span>
+              <i class="bi bi-lightning"></i>
+              Pin {{ r.batteryCapacity }}
+            </span>
+            <span>
+              <i class="bi bi-shield-check"></i>
+              Bao gồm 2 nón bảo hiểm
+            </span>
+          </div>
+
+          <div class="details">
+            <div class="name">{{ r.vehicleName }}</div>
+            <div class="meta">
+              <span>{{ r.brandName || '—' }}</span>
+              <span class="dot">•</span>
+              <span>{{ r.vehicleType || 'Xe điện' }}</span>
+            </div>
+
+            <div class="price">
+              <span class="now">
+                {{ vnd(r.finalPricePerDay) }}/ngày
+              </span>
+              <span class="old" *ngIf="
+                  r.pricePerDay &&
+                  r.pricePerDay !== r.finalPricePerDay
+                ">{{ vnd(r.pricePerDay) }}</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <button class="arrow right" (click)="scrollRight()">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+</div>

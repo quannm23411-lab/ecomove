@@ -1,0 +1,362 @@
+<main class="checkout-page container-fluid mt-5 pt-4">
+    <!-- Giỏ trống -->
+    <section *ngIf="!hasItems && !isSuccess()" class="checkout-empty container">
+        <div class="empty-card">
+            <h2>Giỏ hàng trống</h2>
+            <p>Chưa có xe nào trong đơn. Quay lại chọn xe để tiếp tục.</p>
+            <button class="btn btn-main" type="button" (click)="backToRent()">
+                Bắt đầu thuê xe
+            </button>
+        </div>
+    </section>
+
+    <!-- Thành công -->
+    <section *ngIf="isSuccess()" class="checkout-success container">
+        <div class="success-card">
+            <div class="success-icon">✔</div>
+            <h2>Đặt xe thành công</h2>
+            <p>Cảm ơn bạn đã tin tưởng EcoMOVE.</p>
+
+            <div class="order-info" *ngIf="orderCode() as code">
+                <div class="order-row">
+                    <span>Mã đơn:</span>
+                    <strong>{{ code }}</strong>
+                </div>
+                <div class="order-row" *ngIf="createdAt() as created">
+                    <span>Thời gian tạo:</span>
+                    <strong>{{ created | date: 'HH:mm dd/MM/yyyy' }}</strong>
+                </div>
+                <div class="order-row">
+                    <span>Phương thức thanh toán:</span>
+                    <strong>
+                        {{
+                        form.paymentMethod === 'bank'
+                        ? 'Chuyển khoản ngân hàng'
+                        : form.paymentMethod === 'momo'
+                        ? 'Momo'
+                        : 'Tiền mặt'
+                        }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <button class="btn btn-outline" type="button" (click)="backToRent()">
+                    Tiếp tục thuê xe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BƯỚC QR: CHUYỂN KHOẢN / MOMO -->
+    <section *ngIf="hasItems && !isSuccess() && isWaitingTransfer()" class="checkout-main container">
+        <div class="checkout-card qr-card">
+            <h2 class="summary-title">
+                Thanh toán
+                {{ form.paymentMethod === 'momo' ? 'Momo' : 'chuyển khoản ngân hàng' }}
+            </h2>
+
+            <p class="qr-note">
+                Vui lòng quét mã QR bên dưới để thanh toán số tiền
+                <strong>{{ vnd(payableAmount()) }}</strong>.
+            </p>
+
+            <div class="qr-wrapper">
+                <img [src]="getQrImage()" alt="QR thanh toán" />
+            </div>
+
+            <div class="qr-info" *ngIf="orderCode() as code">
+                <div>Mã đơn: <strong>{{ code }}</strong></div>
+                <div *ngIf="createdAt() as created">
+                    Thời gian tạo:
+                    <strong>{{ created | date: 'HH:mm dd/MM/yyyy' }}</strong>
+                </div>
+            </div>
+
+            <div class="qr-actions">
+                <button type="button" class="btn btn-main btn-main-large" (click)="confirmTransfer()">
+                    Đã chuyển khoản thành công
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trang thanh toán chính -->
+    <section *ngIf="hasItems && !isSuccess() && !isWaitingTransfer()" class="checkout-main container">
+        <form class="checkout-flow" #checkoutForm="ngForm" (ngSubmit)="onSubmit(checkoutForm)" novalidate>
+            <!-- CARD: Thông tin khách hàng -->
+            <section class="checkout-card customer-card">
+                <h2 class="summary-title">Thông tin khách hàng</h2>
+
+                <div class="customer-form">
+                    <div class="form-row">
+                        <label>Họ và tên *</label>
+                        <input type="text" name="fullName" [(ngModel)]="form.fullName" readonly class="field-readonly"
+                            placeholder="Nhập họ tên" />
+                    </div>
+
+                    <div class="form-row">
+                        <label>Số điện thoại *</label>
+                        <input type="tel" name="phone" [(ngModel)]="form.phone" readonly class="field-readonly"
+                            placeholder="VD: 0901234567" />
+                    </div>
+
+                    <div class="form-row">
+                        <label>Email *</label>
+                        <input type="email" name="email" [(ngModel)]="form.email" readonly class="field-readonly"
+                            placeholder="example@gmail.com" />
+                    </div>
+
+                    <div class="form-row">
+                        <label>Số bằng lái *</label>
+                        <input type="text" name="soBangLai" [(ngModel)]="form.soBangLai" readonly class="field-readonly"
+                            placeholder="Số bằng lái" />
+                    </div>
+
+                    <div class="form-row">
+                        <label>Ghi chú thêm</label>
+                        <textarea id="note-textarea" name="note" [(ngModel)]="form.note" rows="3"
+                            placeholder="Nhập ghi chú nếu có..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD: Người nhận xe -->
+            <section class="checkout-card receiver-card">
+                <div class="receiver-header">
+                    <h2 class="summary-title">Thông tin người nhận xe</h2>
+                    <button type="button" class="btn btn-link btn-change-receiver" (click)="toggleReceiverMode()">
+                        {{
+                        receiverSameAsCustomer
+                        ? 'Thay đổi thông tin người nhận'
+                        : 'Dùng thông tin khách hàng'
+                        }}
+                    </button>
+                </div>
+
+                <div class="receiver-form" *ngIf="!receiverSameAsCustomer">
+                    <div class="form-row">
+                        <label>Họ và tên người nhận *</label>
+                        <input type="text" name="receiverFullName" [(ngModel)]="receiver.fullName"
+                            [required]="!receiverSameAsCustomer" #receiverFullNameRef="ngModel"
+                            placeholder="Nhập họ tên người nhận" />
+                        <div class="form-error" *ngIf="
+                receiverFullNameRef.invalid && receiverFullNameRef.touched
+              ">
+                            Vui lòng nhập họ tên người nhận.
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Số điện thoại người nhận *</label>
+                        <input type="tel" name="receiverPhone" [(ngModel)]="receiver.phone"
+                            [required]="!receiverSameAsCustomer" #receiverPhoneRef="ngModel"
+                            placeholder="VD: 0901234567" />
+                        <div class="form-error" *ngIf="receiverPhoneRef.invalid && receiverPhoneRef.touched">
+                            Vui lòng nhập số điện thoại người nhận.
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>CCCD / Bằng lái người nhận *</label>
+                        <input type="text" name="receiversoBangLai" [(ngModel)]="receiver.soBangLai"
+                            [required]="!receiverSameAsCustomer" #receiverIdRef="ngModel"
+                            placeholder="Nhập số CCCD / bằng lái người nhận" />
+                        <div class="form-error" *ngIf="receiverIdRef.invalid && receiverIdRef.touched">
+                            Vui lòng nhập CCCD / số bằng lái người nhận.
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label>Ghi chú cho tài xế</label>
+                        <textarea name="receiverNoteForDriver" [(ngModel)]="receiver.noteForDriver" rows="3"
+                            placeholder="Ví dụ: Người nhận là bố/mẹ, gọi trước khi giao..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD: Sản phẩm + điểm nhận/trả -->
+            <section class="checkout-card product-card" *ngFor="let item of selectedItems()">
+                <div class="product-main">
+                    <div class="product-thumb">
+                        <img [src]="item.imageUrl" [alt]="item.name" />
+                    </div>
+
+                    <div class="product-info">
+                        <div class="product-header">
+                            <h2 class="product-name">{{ item.name }}</h2>
+                        </div>
+
+                        <div class="product-dates">
+                            <div>
+                                <span class="label">Ngày nhận:</span>
+                                <span class="value">
+                                    {{ item.rentStart | date: 'dd/MM/yyyy' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span class="label">Ngày trả:</span>
+                                <span class="value">
+                                    {{ item.rentEnd | date: 'dd/MM/yyyy' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="product-price">
+                            <div class="price-line">
+                                {{ vnd(item.finalPricePerDay || item.pricePerDay) }}
+                                × {{ item.totalDays || 1 }} ngày
+                                × {{ item.quantity || 1 }} xe
+                            </div>
+                            <div class="price-total">
+                                {{ vnd(item.subtotal || 0) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-locations">
+                    <div class="location-row">
+                        <span class="label">Điểm nhận xe:</span>
+                        <select>
+                            <option selected>
+                                Cửa hàng EcoMove, 127/41b, Bình Thạnh, TP.HCM
+                            </option>
+                            <option>Quận 1, TP.HCM</option>
+                            <option>Quận 7, TP.HCM</option>
+                        </select>
+                    </div>
+                    <div class="location-row">
+                        <span class="label">Điểm trả xe:</span>
+                        <select>
+                            <option selected>
+                                Cửa hàng EcoMove, 127/41b, Bình Thạnh, TP.HCM
+                            </option>
+                            <option>Quận 1, TP.HCM</option>
+                            <option>Quận 7, TP.HCM</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD 2: Mã giảm giá + phương thức thanh toán -->
+            <section class="checkout-card payment-card">
+                <div class="voucher-row">
+                    <label for="voucher">Nhập mã giảm giá:</label>
+                    <div class="voucher-input-group">
+                        <input id="voucher" type="text" name="voucherCode" [(ngModel)]="voucherCode"
+                            placeholder="Nhập mã voucher (nếu có)" />
+                        <button type="button" class="btn btn-apply" (click)="applyVoucher()">
+                            Áp dụng
+                        </button>
+                    </div>
+
+                    <div class="voucher-message" *ngIf="voucherError()">
+                        {{ voucherError() }}
+                    </div>
+                    <div class="voucher-message voucher-message--success"
+                        *ngIf="!voucherError() && appliedVoucher() as promo">
+                        Đã áp dụng:
+                        <strong>{{ promo.tenKhuyenMai }}</strong>
+                        ({{ promo.maGiamGia }})
+                    </div>
+                </div>
+
+                <hr class="divider" />
+
+                <div class="payment-header">
+                    <span>Phương thức thanh toán</span>
+                </div>
+
+                <div class="payment-content">
+                    <div class="voucher-summary">
+                        <div class="voucher-box"></div>
+                        <div class="voucher-text">
+                            <span class="label">Tổng cộng Voucher giảm giá</span>
+                            <span class="value">{{ vnd(discountAmount()) }}</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="bank" [(ngModel)]="form.paymentMethod" />
+                            <div class="payment-card-visual">
+                                <div class="payment-thumb">
+                                    <img [src]="getPaymentIcon('bank')" alt="Chuyển khoản ngân hàng" />
+                                </div>
+                                <div class="payment-label">Chuyển khoản ngân hàng</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="momo" [(ngModel)]="form.paymentMethod" />
+                            <div class="payment-card-visual">
+                                <div class="payment-thumb">
+                                    <img [src]="getPaymentIcon('momo')" alt="Momo" />
+                                </div>
+                                <div class="payment-label">Momo</div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="cash" [(ngModel)]="form.paymentMethod" />
+                            <div class="payment-card-visual">
+                                <div class="payment-thumb">
+                                    <img [src]="getPaymentIcon('cash')" alt="Tiền mặt" />
+                                </div>
+                                <div class="payment-label">Tiền mặt</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD 3: Chi tiết thanh toán -->
+            <section class="checkout-card summary-card">
+                <h2 class="summary-title">Chi tiết thanh toán</h2>
+
+                <div class="summary-row">
+                    <span>Tổng tiền thuê</span>
+                    <span>{{ vnd(selectedTotalAmount()) }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Số tiền giảm giá</span>
+                    <span>- {{ vnd(discountAmount()) }}</span>
+                </div>
+
+                <hr class="divider" />
+
+                <div class="summary-row summary-row--total">
+                    <span>Số tiền thanh toán</span>
+                    <span class="summary-total">{{ vnd(payableAmount()) }}</span>
+                </div>
+            </section>
+
+            <p class="checkout-note">
+                Nhấn
+                <strong>“Thuê xe”</strong>
+                đồng nghĩa với việc bạn đồng ý tuân theo
+                <a href="javascript:void(0)">Điều khoản EcoMove</a>.
+            </p>
+
+            <div class="terms-row" [class.error]="termsError()">
+                <label class="terms-checkbox">
+                    <input type="checkbox" name="acceptTerms" [(ngModel)]="acceptTerms" />
+                    <span>
+                        Tôi đã đọc và đồng ý với
+                        <a href="javascript:void(0)">Điều khoản EcoMove</a>.
+                    </span>
+                </label>
+            </div>
+
+            <!-- Thanh dưới cùng -->
+            <div class="checkout-bottom">
+                <button type="submit" class="btn btn-main btn-main-large" [ngClass]="{ 'disabled-terms': !acceptTerms }"
+                    [disabled]="isSubmitting() || checkoutForm.invalid">
+                    {{ isSubmitting() ? 'Đang xử lý...' : 'Thuê xe' }}
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
